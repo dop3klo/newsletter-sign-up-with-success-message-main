@@ -1,0 +1,180 @@
+@font-face {
+    font-family: 'my font';
+    src: url(assets/fonts/Roboto-Regular.ttf);
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'my font';
+    src: url(assets/fonts/Roboto-Bold.ttf);
+    font-weight: 700;
+    font-display: swap;
+}
+:root{
+--Red: hsl(4, 100%, 67%);
+--Blue800: hsl(234, 29%, 20%);
+--Blue700: hsl(235, 18%, 26%);
+--Grey: hsl(0, 0%,58%);
+--White: hsl(0, 0%, 100%);
+}
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body{
+    background-color: var(--Blue700);
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.8;
+    font-family: 'my font';
+    display: grid;
+    place-content: center;
+}
+.container{
+    max-width: 955px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr  ;
+}
+.left{
+    color: var(--Blue800);
+    padding: 4rem 2rem 2rem 2rem;
+}
+.left-info h1{
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
+}
+.left-info p,.left-info ul{
+    margin-bottom: 1.5rem;
+}
+li{
+    list-style-image: url(assets/images/icon-list.svg);
+    list-style-position: inside;
+}
+li::before{
+    content: ' ';
+    margin-right: .5rem;
+}
+.form-item{
+    display: flex;
+    flex-direction: column;
+}
+.form-item label{
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+}
+.form-item label .invalid-email{
+    color: var(--Red);
+    display: none;
+}
+.form-item label .invalid-email.active{
+    display: block;
+}
+.form-item input, .form-item button{
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+}
+.form-item input{
+    border: 1px solid var(--Grey);
+}
+.form-item input.active{
+    background-color: rgba(255, 98, 67, 0.2);
+    border: 1px solid var(--Red);
+}
+.form-item button{
+    cursor: pointer;
+    background: var(--Blue800);
+    color: var(--White);
+    font-weight: 700;
+    outline: none;
+    border: none;
+}
+.form-item button:hover{
+    background: linear-gradient(127deg, rgb(255, 63, 124) 40%, rgb( 255, 154, 34)70% );
+}
+.right{
+    text-align: right;
+
+}
+.confirmed-message{
+    display: none;
+    line-height: 1.2;
+}
+.confirmed-message.active{
+    display: block;
+}
+.confirmed-message img {
+    width: 80px;
+}
+.confirmed-message h2{
+    font-size: 3rem;
+    margin-top: 2rem;
+}
+.confirmed-message p {
+    margin:  2rem 0;
+}
+.confirmed-message button{
+    cursor: pointer;
+    background: var(--Blue800);
+    color: var(--White);
+    font-weight: 700;
+    border-radius: 8px;
+    padding: 1rem;
+    width: 100%;
+    outline: none;
+    border: none;
+}
+.confirmed-message button:hover{
+    background: linear-gradient(127deg, rgb(255, 63, 124) 40%, rgb( 255, 154, 34)70% );
+}
+#user-email{
+    font-weight: 700;
+}
+.container.success{
+    display: block;
+}
+
+@media (max-width:768px) {
+    body{
+        display: initial;
+        line-height: 1.4;
+    }
+    .container{
+        width: 100%;
+        height: initial;
+        padding: 0;
+        grid-template-columns: 1fr;
+    }
+    .container.success {
+        display: block;
+        padding: initial;
+    }
+    .left{
+        padding: 1rem 2rem;
+        grid-row: 2;
+    }
+    .left-info ul li {
+        margin-bottom: 1rem;
+    }
+    .right img {
+        width: 100%;
+    }
+    .confirmed-message.active{
+        height: 100vh;
+        padding: 14rem 2rem 2rem 2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    .confirmed-message button {
+        margin-top: auto;
+    }
+}
